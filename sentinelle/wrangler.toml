@@ -1,0 +1,25 @@
+name = "edt-sentinelle"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Pas d'adresse web : la sentinelle ne fait que tourner sur son cron.
+workers_dev = false
+preview_urls = false
+
+[triggers]
+# Toutes les 2 min de 5h00 à 21h58, heure de Martinique (UTC-4).
+# Cloudflare compte en UTC : 9h-23h et 0h-1h. Pour tourner 24h/24 : "*/2 * * * *".
+crons = ["*/2 0-1,9-23 * * *"]
+
+[[kv_namespaces]]
+binding = "SENTINELLE"
+id = "__KV_ID__" # remplacé automatiquement par le workflow de déploiement
+
+[vars]
+REPO = "Pix3lar/edt-tracker" # remplacé par le nom du dépôt au déploiement
+WORKFLOW = "edt.yml"
+BRANCH = "main"
+
+# Journaux visibles dans Cloudflare : Workers & Pages → edt-sentinelle → Logs
+[observability]
+enabled = true
